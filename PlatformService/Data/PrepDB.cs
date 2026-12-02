@@ -1,19 +1,33 @@
-﻿using PlatformService.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using PlatformService.Models;
 
 namespace PlatformService.Data
 {
     public static class PrepDB
     {
-        public static void PrepPopultion(IApplicationBuilder app)
+        public static void PrepPopultion(IApplicationBuilder app, bool isProd)
         {
             using(var ServiceScope = app.ApplicationServices.CreateScope())
             {
-                SeedData(ServiceScope.ServiceProvider.GetRequiredService<AppDbcontext>());
+                SeedData(ServiceScope.ServiceProvider.GetRequiredService<AppDbcontext>(), isProd);
             }
         }
 
-        private static void SeedData(AppDbcontext context)
+        private static void SeedData(AppDbcontext context, bool isProd)
         {
+            if(isProd)
+            {
+                Console.WriteLine("--> Attempting to Apply Migrations");
+                try
+                {
+                    context.Database.Migrate();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"--> Could Not run Migrations: {ex.Message}");
+                }
+            }
+
             if(!context.Platforms.Any())
             {
                 Console.WriteLine("Seeding Data..");

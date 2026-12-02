@@ -13,7 +13,16 @@ namespace PlatformService
 
             // Add services to the container.
 
-            builder.Services.AddDbContext<AppDbcontext>(option => option.UseInMemoryDatabase("InMem"));
+            if(builder.Environment.IsProduction())
+            {
+                Console.WriteLine("--> Using SQLserver Db");
+                builder.Services.AddDbContext<AppDbcontext>(option => option.UseSqlServer(builder.Configuration.GetConnectionString("PlatformConnection")));
+            }
+            else
+            {
+                Console.WriteLine("--> Using InMem Db");
+                builder.Services.AddDbContext<AppDbcontext>(option => option.UseInMemoryDatabase("InMem"));
+            }
             builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
             builder.Services.AddHttpClient<ICommandDataClient, HTTPCommandDataClient>();
             builder.Services.AddControllers();
@@ -38,7 +47,7 @@ namespace PlatformService
 
             app.MapControllers();
 
-            PrepDB.PrepPopultion(app);
+            PrepDB.PrepPopultion(app,app.Environment.IsProduction());
 
             app.Run();
 
