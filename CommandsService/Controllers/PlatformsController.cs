@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using CommandsService.Data;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CommandsService.Controllers
@@ -7,9 +9,13 @@ namespace CommandsService.Controllers
     [ApiController]
     public class PlatformsController : ControllerBase
     {
-        public PlatformsController()
+        private readonly ICommandRepository _commandRepository;
+        private readonly IMapper _mapper;
+
+        public PlatformsController(ICommandRepository commandRepository, IMapper mapper)
         {
-            
+            _commandRepository = commandRepository;
+            _mapper = mapper;
         }
 
         [HttpPost]
