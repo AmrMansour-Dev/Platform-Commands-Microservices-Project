@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using CommandsService.Data;
+using CommandsService.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,6 +17,15 @@ namespace CommandsService.Controllers
         {
             _commandRepository = commandRepository;
             _mapper = mapper;
+        }
+
+        [HttpGet]
+        public ActionResult<IEnumerable<PlatformReadDTO>> GetPlatforms()
+        {
+            Console.WriteLine("--> Getting Platforms From CommandsService");
+            var PlatformsItems = _commandRepository.GetAllPlatforms();
+
+            return Ok(_mapper.Map<IEnumerable<PlatformReadDTO>>(PlatformsItems));
         }
 
         [HttpPost]
