@@ -6,6 +6,7 @@
     <File Path="K8S/mssql-plat-depl.yaml" />
     <File Path="K8S/platforms-depl.yaml" />
     <File Path="K8S/platforms-np-srv.yaml" />
+    <File Path="K8S/rabbitmq-depl.yaml" />
   </Folder>
   <Project Path="CommandsService/CommandsService.csproj" Id="f1e05ea9-ca9d-457e-b0c2-e2fde8aeda7d" />
   <Project Path="PlatformService/PlatformService.csproj" />
