@@ -1,5 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.SyncDataServices.Http;
 
@@ -25,6 +26,7 @@ namespace PlatformService
             }
             builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
             builder.Services.AddHttpClient<ICommandDataClient, HTTPCommandDataClient>();
+            builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
             builder.Services.AddControllers();
             builder.Services.AddAutoMapper(cfg => { },AppDomain.CurrentDomain.GetAssemblies());
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

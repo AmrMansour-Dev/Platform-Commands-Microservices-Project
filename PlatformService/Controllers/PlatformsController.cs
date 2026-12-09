@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PlatformService.AsyncDataServices;
 using PlatformService.Data;
 using PlatformService.DTOs;
 using PlatformService.Models;
@@ -16,12 +17,14 @@ namespace PlatformService.Controllers
         private readonly IPlatformRepository _repository;
         private readonly IMapper _mapper;
         private readonly ICommandDataClient _commandDataClient;
+        private readonly IMessageBusClient _messageBusClient;
 
-        public PlatformsController(IPlatformRepository repository, IMapper mapper, ICommandDataClient commandDataClient)
+        public PlatformsController(IPlatformRepository repository, IMapper mapper, ICommandDataClient commandDataClient, IMessageBusClient messageBusClient)
         {
             _repository = repository;
             _mapper = mapper;
             _commandDataClient = commandDataClient;
+            _messageBusClient = messageBusClient;
         }
 
 
@@ -61,6 +64,7 @@ namespace PlatformService.Controllers
 
             var PlatformreadDTO = _mapper.Map<PlatformReadDTO>(PlatformModel);
 
+            //Send Sync Messaging
             try
             {
                 await _commandDataClient.SendPlatformToCommand(PlatformreadDTO);
@@ -68,6 +72,18 @@ namespace PlatformService.Controllers
             catch(Exception ex)
             {
                 Console.WriteLine($"Could Not send synchrounsly: {ex.Message}");
+            }
+
+            //Send Async Messaging
+            try
+            {
+                var platformpublishedDTO = _mapper.Map<PlatformPublishedDTO>(PlatformreadDTO);
+                platformpublishedDTO.Event = "Platform_Published";
+                _messageBusClient.PublishaNewPlatform(platformpublishedDTO);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Could Not send Asynchrounsly: {ex.Message}");
             }
 
             //routname, routevalues, object value

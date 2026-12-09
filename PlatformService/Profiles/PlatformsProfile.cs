@@ -8,9 +8,10 @@ namespace PlatformService.Profiles
     {
         public PlatformsProfile()
         {
+            // Source --> Target
             CreateMap<Platform, PlatformReadDTO>();
             CreateMap<PlatformCreateDTO, Platform>();
-
+            CreateMap<PlatformReadDTO, PlatformPublishedDTO>();
         }
     }
 }
