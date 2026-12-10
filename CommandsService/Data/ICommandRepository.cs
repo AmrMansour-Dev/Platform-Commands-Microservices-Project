@@ -9,6 +9,7 @@ namespace CommandsService.Data
         //Platforms
         IEnumerable<Platform> GetAllPlatforms();
         bool PlatformExists(int PlatformId);
+        bool ExternalPlatformExists(int ExternalPlatformId);
         void CreatePlatform(Platform platform);
 
         //Commands

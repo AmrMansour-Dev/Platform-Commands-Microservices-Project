@@ -31,6 +31,11 @@ namespace CommandsService.Data
             _context.Platforms.Add(platform);
         }
 
+        public bool ExternalPlatformExists(int ExternalPlatformId)
+        {
+            return (_context.Platforms.Any(p => p.ExternalId == ExternalPlatformId));
+        }
+
         public IEnumerable<Platform> GetAllPlatforms()
         {
             return _context.Platforms.ToList();
@@ -48,7 +53,7 @@ namespace CommandsService.Data
 
         public bool PlatformExists(int PlatformId)
         {
-            return (_context.Commands.Any(c => c.PlatformId == PlatformId));
+            return (_context.Platforms.Any(p => p.Id == PlatformId));
         }
 
         public bool SaveChanges()
